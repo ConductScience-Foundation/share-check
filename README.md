@@ -7,37 +7,44 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ConductScience-Foundation/share-check/actions/workflows/ci.yml">
-    <img alt="CI Status" src="https://github.com/ConductScience-Foundation/share-check/actions/workflows/ci.yml/badge.svg">
-  </a>
+  <a href="https://github.com/ConductScience-Foundation/share-check/actions/workflows/ci.yml"><img alt="CI Status" src="https://github.com/ConductScience-Foundation/share-check/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Version 0.1.0" src="https://img.shields.io/badge/version-0.1.0-1E42A8?labelColor=0F172A">
   <img alt="Runtime Dependencies: 0" src="https://img.shields.io/badge/runtime%20deps-0%20(stdlib)-059669?labelColor=0F172A">
   <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-1E42A8?labelColor=0F172A">
   <img alt="License MIT" src="https://img.shields.io/badge/license-MIT-0F172A?labelColor=0F172A">
 </p>
 
-# `share-check`
+<p align="center">
+  <a href="https://conductscience-foundation.github.io/share-check/">Live Browser Linter</a> &middot;
+  <a href="#quickstart">Quickstart</a> &middot;
+  <a href="#before-vs-after">Before vs. After</a> &middot;
+  <a href="#use-as-a-github-action">GitHub Action</a> &middot;
+  <a href="#what-share-check-evaluates">25-Signal Matrix</a> &middot;
+  <a href="https://sharescore.org">ShareScore</a>
+</p>
 
-> **Point `share-check` at any local dataset folder before uploading to Zenodo, Dryad, OSF, Figshare, or GitHub -> get an instant SHARE 2.0 pre-deposit score (`0-100`), a missing-signal checklist, SHA-256 `datapackage.json` scaffolding, and a CI GitHub Action.** Pure Python 3.10+ stdlib (**0 runtime dependencies**), zero uploads, MIT licensed.
+# share-check
 
-Built by **[Shuhan He](https://github.com/ShuhanCS)** (`https://github.com/ShuhanCS`) and **[ConductScience](https://conductscience.com)** (`https://conductscience.com`), published through **[ConductScience Foundation](https://github.com/ConductScience-Foundation)** (`https://conductsciencefoundation.org`). Powered by the open **SHARE Framework** (https://github.com/ConductScience-Foundation/share-framework) and **ShareScore** (https://sharescore.org).
+> **Point `share-check` at any local dataset folder before uploading to Zenodo, Dryad, OSF, Figshare, or GitHub -> get an instant SHARE 2.0 pre-deposit score (`0-100`), a prioritized `+4 pt` fix list, SHA-256 `datapackage.json` scaffolding, and a CI GitHub Action.** Pure Python 3.10+ stdlib (**0 runtime dependencies**), zero uploads, MIT licensed.
+
+Built by **[Shuhan He](https://github.com/ShuhanCS)** (`https://github.com/ShuhanCS`) and **[ConductScience](https://conductscience.com)** (`https://conductscience.com`), published through **[ConductScience Foundation](https://github.com/ConductScience-Foundation)** (`https://conductsciencefoundation.org`).
 
 <p align="center">
   <sub>ATTRIBUTED TO &amp; SUPPORTED BY</sub>
   <br/><br/>
-  <a href="https://conductscience.com">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/cs-badge-dark.svg">
-      <img alt="ConductScience" src="assets/cs-badge-light.svg" height="38" align="middle">
-    </picture>
-  </a>
-  &nbsp;&nbsp;&nbsp;
-  <a href="https://github.com/ShuhanCS">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/shuhancs-badge-dark.svg">
-      <img alt="Shuhan He (@ShuhanCS)" src="assets/shuhancs-badge-light.svg" height="38" align="middle">
-    </picture>
-  </a>
+  <a href="https://conductscience.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cs-badge-dark.svg"><img alt="ConductScience" src="assets/cs-badge-light.svg" height="38" align="middle"></picture></a>&nbsp;&nbsp;&nbsp;<a href="https://github.com/ShuhanCS"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/shuhancs-badge-dark.svg"><img alt="Shuhan He (@ShuhanCS)" src="assets/shuhancs-badge-light.svg" height="38" align="middle"></picture></a>
+</p>
+
+---
+
+## How It Works
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/workflow-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/workflow-light.svg">
+    <img alt="share-check Pre-Deposit Dataset Linting Workflow" src="assets/workflow-light.svg" width="100%">
+  </picture>
 </p>
 
 ---
@@ -46,7 +53,7 @@ Built by **[Shuhan He](https://github.com/ShuhanCS)** (`https://github.com/Shuha
 
 **Live Browser Linter:** https://conductscience-foundation.github.io/share-check/
 
-Select any local dataset folder in your browser (or click **Load Deposit-Ready Demo**) to inspect all 25 SHARE 2.0 signals locally and download JSON or Markdown receipts without uploading a single byte:
+Select any local dataset folder in your browser (or click **Load Deposit-Ready Demo**) to inspect all 25 SHARE 2.0 signals locally, filter by status, copy your README badge, and download JSON or Markdown receipts without uploading a single byte:
 
 <p align="center">
   <picture>
@@ -55,6 +62,14 @@ Select any local dataset folder in your browser (or click **Load Deposit-Ready D
     <img alt="share-check Zero-Upload Browser Linter (Light and Dark Mode)" src="assets/ui-webapp-light.png" width="96%">
   </picture>
 </p>
+
+---
+
+## Before vs. After
+
+| Raw Lab Folder (`4 / 100`) — Flagged Issues & `+4 pt` Fixes | Deposit-Ready Package (`92 / 100` Local Ceiling) |
+| --- | --- |
+| ![Raw Lab Folder 4/100](assets/ui-before-light.png) | ![Deposit-Ready Package 92/100](assets/ui-webapp-light.png) |
 
 ---
 
@@ -84,10 +99,10 @@ python -m pip install -e .
 ### Audit Any Local Dataset Folder
 
 ```bash
-# Audit the bundled deposit-ready example:
+# Audit the bundled deposit-ready example (92/100):
 share-check examples/strong_study
 
-# Audit the bundled raw lab folder example:
+# Audit the bundled raw lab folder example (0-4/100):
 share-check examples/needs_work_study
 
 # Generate JSON receipt + Markdown report + README badge + CI score gate:
@@ -100,7 +115,8 @@ share-check ./my_dataset \
 share-check ./my_dataset --init-metadata
 ```
 
-### Example Terminal Output
+<details>
+<summary>Inspect real terminal output &amp; JSON receipt format</summary>
 
 ```text
 SHARE Pre-Deposit Audit  |  Score: 92/100 (local ceiling: 92/100)
@@ -124,6 +140,8 @@ Signal Audit (25 signals x 4 points, fixed denominator):
   R5 [PASS +4] Meaningful filenames -- All 3 data/code filenames are descriptive
 ```
 
+</details>
+
 ---
 
 ## Use as a GitHub Action
@@ -141,7 +159,7 @@ Add this step to any scientific data or code repository workflow:
 
 ---
 
-## What `share-check` Evaluates (and What Stays Repository-Side)
+## What `share-check` Evaluates
 
 | Bucket | Local Signals Evaluated | Repository-Assigned at Deposit |
 | --- | --- | --- |
@@ -172,6 +190,7 @@ python -m pytest -v
 - **Repository:** https://github.com/ConductScience-Foundation/share-check
 - **Live Browser Linter:** https://conductscience-foundation.github.io/share-check/
 - **SHARE Framework (core scorer):** https://github.com/ConductScience-Foundation/share-framework
+- **SHARE Implementation:** https://github.com/ConductScience-Foundation/share-implementation
 - **SHARE Pledge Registry:** https://github.com/ConductScience-Foundation/share-pledges
 - **ShareScore Live Platform:** https://sharescore.org
 - **ConductScience:** https://conductscience.com
