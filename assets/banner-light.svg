@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="share-check — Pre-Deposit Scientific Dataset Linter and SHARE 2.0 Readiness Auditor">
+  <defs>
+    <linearGradient id="sc-bg-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#EFF6FF"/>
+    </linearGradient>
+    <pattern id="sc-grid-l" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1E42A8" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="320" rx="16" fill="url(#sc-bg-l)" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect width="1200" height="320" rx="16" fill="url(#sc-grid-l)"/>
+  <rect x="0" y="0" width="1200" height="5" rx="2" fill="#1E42A8"/>
+
+  <rect x="64" y="48" width="194" height="28" rx="14" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="161" y="66" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#1E42A8">SHARE-CHECK v0.1.0</text>
+  <rect x="270" y="48" width="166" height="28" rx="14" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="353" y="66" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#065F46">0 RUNTIME DEPS</text>
+
+  <text x="64" y="136" font-family="Inter, -apple-system, sans-serif" font-size="42" font-weight="800" letter-spacing="-0.8" fill="#0F172A">share-check</text>
+  <text x="64" y="176" font-family="Inter, -apple-system, sans-serif" font-size="18.5" fill="#334155">Lint any scientific dataset folder before depositing to Zenodo, Dryad, or OSF.</text>
+  <text x="64" y="202" font-family="Inter, -apple-system, sans-serif" font-size="18.5" fill="#334155">Instant SHARE 2.0 score (0-100), actionable fixes, GitHub Action &amp; browser app.</text>
+
+  <g transform="translate(64, 236)">
+    <rect x="0" y="0" width="170" height="32" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="85" y="21" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#1E42A8">25 SHARE signals</text>
+    <rect x="182" y="0" width="166" height="32" rx="8" fill="#ECFDF5" stroke="#A7F3D0"/>
+    <text x="265" y="21" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#065F46">GitHub Action</text>
+    <rect x="360" y="0" width="164" height="32" rx="8" fill="#FEF9E7" stroke="#E5C85C"/>
+    <text x="442" y="21" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#78350F">MIT License</text>
+  </g>
+
+  <g transform="translate(804, 42)">
+    <rect x="0" y="0" width="336" height="236" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+    <text x="18" y="28" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#1E42A8">$ share-check ./my_study/</text>
+    <line x1="18" y1="40" x2="318" y2="40" stroke="#E2E8F0"/>
+    <text x="18" y="64" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#0F172A">Score: 92/100 (local ceiling: 92)</text>
+    <text x="18" y="90" font-family="ui-monospace, monospace" font-size="11" fill="#047857">[PASS +4] A2 License (CC-BY-4.0)</text>
+    <text x="18" y="110" font-family="ui-monospace, monospace" font-size="11" fill="#047857">[PASS +4] A5 Open formats (.csv)</text>
+    <text x="18" y="130" font-family="ui-monospace, monospace" font-size="11" fill="#047857">[PASS +4] R1 README.md (242 words)</text>
+    <text x="18" y="150" font-family="ui-monospace, monospace" font-size="11" fill="#047857">[PASS +4] R3 datapackage.json</text>
+    <text x="18" y="170" font-family="ui-monospace, monospace" font-size="11" fill="#047857">[PASS +4] R5 Descriptive filenames</text>
+    <text x="18" y="190" font-family="ui-monospace, monospace" font-size="11" fill="#64748B">[REPO  0] A1/A4 Assigned at deposit</text>
+    <text x="18" y="218" font-family="ui-monospace, monospace" font-size="10.5" fill="#1E42A8">Powered by sharescore.org</text>
+  </g>
+</svg>

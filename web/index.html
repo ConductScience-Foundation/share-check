@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>share-check — Pre-Deposit SHARE 2.0 Dataset Linter</title>
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-alt: #F1F5F9;
+      --ink: #0F172A;
+      --muted: #475569;
+      --line: #CBD5E1;
+      --primary: #1E42A8;
+      --primary-soft: #EFF6FF;
+      --pass: #059669;
+      --pass-bg: #ECFDF5;
+      --fail: #B91C1C;
+      --fail-bg: #FEF2F2;
+      --warn: #B45309;
+      --warn-bg: #FFFBEB;
+      --repo: #475569;
+      --repo-bg: #F1F5F9;
+    }
+    [data-theme="dark"] {
+      --bg: #0B1220;
+      --surface: #111C33;
+      --surface-alt: #16233E;
+      --ink: #F8FAFC;
+      --muted: #94A3B8;
+      --line: #2B3B5E;
+      --primary: #60A5FA;
+      --primary-soft: #172A57;
+      --pass: #34D399;
+      --pass-bg: #064E3B;
+      --fail: #FCA5A5;
+      --fail-bg: #450A0A;
+      --warn: #FCD34D;
+      --warn-bg: #451A03;
+      --repo: #CBD5E1;
+      --repo-bg: #1E293B;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 56px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap; margin-bottom: 20px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-mark {
+      background: #1E42A8; color: #FFFFFF; font-weight: 800; font-size: 14px;
+      padding: 6px 10px; border-radius: 8px; letter-spacing: 0.3px;
+    }
+    .brand-title { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; }
+    .pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px; padding: 5px 10px; border-radius: 999px;
+      background: var(--surface-alt); border: 1px solid var(--line); color: var(--muted);
+    }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    button, .btn {
+      font: inherit; font-weight: 600; font-size: 13.5px; cursor: pointer;
+      border-radius: 8px; padding: 8px 14px; border: 1px solid var(--line);
+      background: var(--surface); color: var(--ink); transition: 0.15s ease;
+    }
+    button:hover { border-color: var(--primary); }
+    button.primary { background: #1E42A8; color: #FFFFFF; border-color: #1E42A8; }
+    button.primary:hover { filter: brightness(1.08); }
+    .card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 14px; padding: 20px; margin-bottom: 18px;
+    }
+    .dropzone {
+      border: 2px dashed var(--line); border-radius: 12px; padding: 28px 20px;
+      text-align: center; background: var(--surface-alt); cursor: pointer;
+    }
+    .dropzone:hover { border-color: var(--primary); }
+    .dropzone h2 { margin: 0 0 6px; font-size: 18px; }
+    .dropzone p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+    .btn-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .score-grid {
+      display: grid; grid-template-columns: 240px 1fr; gap: 20px; align-items: center;
+    }
+    @media (max-width: 760px) { .score-grid { grid-template-columns: 1fr; } }
+    .score-box {
+      text-align: center; padding: 18px; border-radius: 12px;
+      background: var(--primary-soft); border: 1px solid var(--line);
+    }
+    .score-num { font-size: 52px; font-weight: 800; line-height: 1; color: var(--primary); }
+    .score-sub { font-size: 12.5px; color: var(--muted); margin-top: 6px; font-family: ui-monospace, monospace; }
+    .bucket-row { display: grid; grid-template-columns: 140px 1fr 56px; gap: 10px; align-items: center; margin: 8px 0; font-size: 13.5px; }
+    .bar { height: 10px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
+    .bar > span { display: block; height: 100%; background: #1E42A8; border-radius: 999px; }
+    [data-theme="dark"] .bar > span { background: #60A5FA; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); }
+    .tag {
+      display: inline-block; font-family: ui-monospace, monospace; font-size: 11px;
+      font-weight: 700; padding: 2px 8px; border-radius: 999px;
+    }
+    .tag.present { background: var(--pass-bg); color: var(--pass); }
+    .tag.absent { background: var(--fail-bg); color: var(--fail); }
+    .tag.source_missing { background: var(--warn-bg); color: var(--warn); }
+    .tag.not_evaluable { background: var(--repo-bg); color: var(--repo); }
+    .fixes { margin: 0; padding-left: 18px; }
+    .fixes li { margin: 6px 0; font-size: 13.5px; }
+    footer { margin-top: 28px; font-size: 12.5px; color: var(--muted); text-align: center; }
+    footer a { color: var(--primary); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <span class="brand-mark">SHARE</span>
+        <span class="brand-title">share-check</span>
+        <span class="pill">Zero-Upload Browser Linter</span>
+      </div>
+      <div class="header-actions">
+        <button id="themeBtn" type="button">Dark mode</button>
+        <button id="dlJsonBtn" type="button" disabled>Download JSON</button>
+        <button id="dlMdBtn" type="button" disabled>Download Markdown</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="dropzone" id="dropzone">
+        <h2>Audit any scientific dataset folder before depositing</h2>
+        <p>Select a local folder or drop files here. Everything runs strictly in your browser — no files are ever uploaded.</p>
+        <input id="folderInput" type="file" webkitdirectory multiple hidden />
+        <div class="btn-row">
+          <button class="primary" id="pickBtn" type="button">Choose Dataset Folder</button>
+          <button id="demoStrongBtn" type="button">Load Deposit-Ready Demo (92/100)</button>
+          <button id="demoWeakBtn" type="button">Load Raw Lab Folder Demo (4/100)</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="results" style="display:none;">
+      <section class="card">
+        <div class="score-grid">
+          <div class="score-box">
+            <div class="score-num" id="scoreNum">0</div>
+            <div class="score-sub" id="scoreSub">/ 100 (local ceiling: 92)</div>
+            <div class="score-sub" id="fileMeta"></div>
+          </div>
+          <div id="bucketBars"></div>
+        </div>
+      </section>
+
+      <section class="card" id="fixesCard" style="display:none;">
+        <h3 style="margin-top:0;">Top Actionable Fixes</h3>
+        <ul class="fixes" id="fixesList"></ul>
+      </section>
+
+      <section class="card">
+        <h3 style="margin-top:0;">25-Signal SHARE 2.0 Pre-Deposit Breakdown</h3>
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Signal</th><th>State</th><th>Pts</th><th>Evidence / Remediation</th></tr>
+          </thead>
+          <tbody id="signalRows"></tbody>
+        </table>
+      </section>
+    </div>
+
+    <footer>
+      Open-source MIT tool by <a href="https://github.com/ShuhanCS">Shuhan He (@ShuhanCS)</a> &amp; <a href="https://conductscience.com">ConductScience</a> via <a href="https://github.com/ConductScience-Foundation/share-check">ConductScience Foundation</a> &middot; Live platform: <a href="https://sharescore.org">https://sharescore.org</a>
+    </footer>
+  </div>
+
+<script>
+const SPECS = [
+  ["S1","S","Geographic context",true,"Add geographic/spatial context (location, coordinates, or spatialCoverage) in README.md or metadata."],
+  ["S2","S","Temporal context",true,"Add data collection date range or temporalCoverage in README.md or metadata."],
+  ["S3","S","Contributor roles",true,"Document contributor roles (CRediT or Author Contributions) in README.md or metadata."],
+  ["S4","S","Subject classification",true,"Add keywords or subject tags in CITATION.cff, datapackage.json, or README.md."],
+  ["S5","S","Ethical transparency",true,"Include an ethics/IRB/IACUC/consent or de-identification statement in README.md."],
+  ["H1","H","Methods documentation",true,"Add a Methods / Data Collection section describing how files were generated or processed."],
+  ["H2","H","Contributor persistent ID (ORCID)",true,"Add author ORCIDs (https://orcid.org/0000-...) in CITATION.cff or README.md."],
+  ["H3","H","Organization persistent ID (ROR)",true,"Add institutional ROR IDs (https://ror.org/...) in metadata or README.md."],
+  ["H4","H","References",true,"Cite relevant protocol, tool, or prior dataset DOIs in README.md or CITATION.cff."],
+  ["H5","H","Description quality",true,"Write a clear >= 150-word dataset overview in README.md explaining files, columns, and units."],
+  ["A1","A","Access status",false,"Assigned by the repository at deposit time (Open Access or documented Controlled Access)."],
+  ["A2","A","License clarity",true,"Add a root LICENSE file or declare an SPDX license identifier in CITATION.cff / datapackage.json."],
+  ["A3","A","License permissiveness",true,"Use a permissive open license (CC0-1.0, CC-BY-4.0, MIT, Apache-2.0, or BSD-3-Clause)."],
+  ["A4","A","No embargo",false,"Assigned by the repository at deposit time (publish without an unnecessary embargo)."],
+  ["A5","A","Format openness",true,"Export proprietary files (.xlsx, .sav, .mat, .pzfx) alongside open formats (.csv, .tsv, .json, .parquet)."],
+  ["R1","R","Documentation artifact",true,"Add a top-level README.md (and optionally a data_dictionary.csv / codebook.md)."],
+  ["R2","R","Analysis code",true,"Include reproducible analysis scripts (.py, .R, .ipynb, .sh) or link a code repository."],
+  ["R3","R","Package manifest",true,"Run `share-check --init-metadata` to generate datapackage.json with SHA-256 checksums."],
+  ["R4","R","Transparent packaging",true,"Avoid opaque single-blob archives (.zip/.rar/.7z) without an index manifest."],
+  ["R5","R","Meaningful filenames",true,"Rename generic filenames (data1.csv, final_v2_new.xlsx, untitled.txt) to descriptive snake_case names."],
+  ["E1","E","Related publication",true,"Link the associated paper or preprint DOI in CITATION.cff or README.md."],
+  ["E2","E","Related data or software",true,"Link related code repositories or companion datasets (full https:// URLs)."],
+  ["E3","E","Funding metadata",true,"Document funding agency and grant/award numbers in README.md or metadata."],
+  ["E4","E","Version tracking",true,"Add a VERSION file, CHANGELOG.md, or semantic version field in CITATION.cff / datapackage.json."],
+  ["E5","E","Community standards",true,"Adopt or declare a community format/standard (RO-Crate, Frictionless DataPackage, BIDS, NWB, OME-TIFF)."],
+];
+
+const DOC_NAMES = new Set(["readme","readme.md","readme.txt","readme.rst","data_dictionary.md","data_dictionary.csv","codebook.md","changes.md"]);
+const LIC_NAMES = new Set(["license","license.md","license.txt","copying","copying.txt"]);
+const MANIFEST_NAMES = new Set(["datapackage.json","ro-crate-metadata.json","manifest.json","manifest.txt","checksums.txt","sha256sums","sha256sums.txt","dataset_description.json","codemeta.json"]);
+const CODE_EXTS = new Set([".py",".r",".rmd",".qmd",".ipynb",".jl",".m",".sh",".sql",".nf",".smk",".js",".ts"]);
+const OPEN_EXTS = new Set([".csv",".tsv",".txt",".json",".jsonl",".parquet",".xml",".yaml",".yml",".h5",".hdf5",".nc",".zarr",".nii",".nwb",".tif",".tiff",".png",".svg",".wav",".fasta",".fastq",".vcf",".sqlite",".duckdb",".geojson",".md",".pdf",".cff"]);
+const PROP_EXTS = new Set([".xlsx",".xls",".sav",".dta",".sas7bdat",".mat",".pzfx",".pzf",".jmp",".docx",".doc",".pptx",".czi",".nd2",".lif"]);
+const ARCHIVE_EXTS = new Set([".zip",".rar",".7z",".tar",".tgz",".bz2",".xz"]);
+const GENERIC_RE = /^(?:data\d*|file\d*|table\d*|sheet\d*|book\d*|untitled\d*|temp\d*|tmp\d*|test\d*|final(?:[\s_-]*(?:v?\d+|final|new|copy|edit|revised))+|copy[\s_-]*of[\s_-]*.*|output\d*|results?\d*|img_?\d+)$/i;
+
+let lastReport = null;
+
+function extOf(name) { const i = name.lastIndexOf("."); return i > 0 ? name.slice(i).toLowerCase() : ""; }
+function stemOf(name) { const i = name.lastIndexOf("."); return i > 0 ? name.slice(0, i) : name; }
+function baseOf(path) { return path.split("/").pop(); }
+
+function evaluateVirtualFiles(entries) {
+  // entries: [{path, size, text}]
+  const docs = entries.filter(e => DOC_NAMES.has(baseOf(e.path).toLowerCase()));
+  const lics = entries.filter(e => LIC_NAMES.has(baseOf(e.path).toLowerCase()));
+  const manifests = entries.filter(e => MANIFEST_NAMES.has(baseOf(e.path).toLowerCase()));
+  const codes = entries.filter(e => CODE_EXTS.has(extOf(baseOf(e.path))));
+  const versions = entries.filter(e => ["version","version.txt","changelog.md","changelog"].includes(baseOf(e.path).toLowerCase()));
+  const textSources = entries.filter(e => typeof e.text === "string" && e.text.length > 0);
+  const licSources = textSources.filter(e => LIC_NAMES.has(baseOf(e.path).toLowerCase()) || MANIFEST_NAMES.has(baseOf(e.path).toLowerCase()) || baseOf(e.path).toLowerCase() === "citation.cff");
+  const find = (re, list = textSources) => {
+    for (const f of list) { const m = f.text.match(re); if (m) return `${f.path} (${m[0].trim().slice(0, 50)})`; }
+    return null;
+  };
+  const dataFiles = entries.filter(e => {
+    const b = baseOf(e.path).toLowerCase();
+    return !DOC_NAMES.has(b) && !LIC_NAMES.has(b) && !["citation.cff","version","changelog.md",".gitignore"].includes(b);
+  });
+  const propFiles = entries.filter(e => PROP_EXTS.has(extOf(baseOf(e.path)))).map(e => e.path);
+  const genericFiles = dataFiles.filter(e => GENERIC_RE.test(stemOf(baseOf(e.path)))).map(e => e.path);
+  const opaque = entries.filter(e => ARCHIVE_EXTS.has(extOf(baseOf(e.path)))).map(e => e.path);
+  const combined = textSources.map(e => e.text).join("\n\n");
+  const dois = [...new Set(combined.match(/\b10\.\d{4,9}\/[-._;()/:A-Za-z0-9]+\b/g) || [])];
+  const docWords = docs.reduce((acc, d) => acc + (d.text ? d.text.trim().split(/\s+/).filter(Boolean).length : 0), 0);
+
+  const checks = {
+    S1: () => { const e = find(/\b(?:spatialCoverage|geographic(?:al)?\s+(?:coverage|location|region|coordinates)|latitude|longitude|study\s+site|location\s*:)\b/i); return e ? ["present", e] : ["source_missing", null]; },
+    S2: () => { const e = find(/\b(?:temporalCoverage|date[_\s-]*range|collection[_\s-]*(?:dates?|period)|\d{4}-\d{2}-\d{2}\s*(?:to|\/|-)\s*\d{4}-\d{2}-\d{2})\b/i); return e ? ["present", e] : ["source_missing", null]; },
+    S3: () => { const e = find(/\b(?:CRediT|conceptualization|data\s+curation|formal\s+analysis|contributor\s+roles?|author\s+contributions?)\b/i); return e ? ["present", e] : ["source_missing", null]; },
+    S4: () => { const e = find(/(?:"keywords"|keywords\s*:|subjects\s*:)/i); return e ? ["present", e] : ["source_missing", null]; },
+    S5: () => { const e = find(/\b(?:IRB|IACUC|ethics\s+(?:approval|committee|statement)|informed\s+consent|de-?identif(?:ied|ication)|HIPAA)\b/i); return e ? ["present", e] : ["source_missing", null]; },
+    H1: () => { const e = find(/(?:^#+\s*(?:methods?|methodology|protocol|data\s+collection)\b|\bmethods?\s*:)/im); return e ? ["present", e] : ["source_missing", null]; },
+    H2: () => { const e = find(/\b\d{4}-\d{4}-\d{4}-\d{3}[0-9X]\b/); return e ? ["present", e] : ["source_missing", null]; },
+    H3: () => { const e = find(/https?:\/\/ror\.org\/[0-9a-z]{9}\b/i); return e ? ["present", e] : ["source_missing", null]; },
+    H4: () => dois.length ? ["present", `${dois.length} unique DOI(s), e.g. ${dois[0]}`] : ["source_missing", null],
+    H5: () => docWords >= 150 ? ["present", `${docWords} words across ${docs.length} doc file(s)`] : (docs.length ? ["absent", `Only ${docWords} words (< 150 words)`] : ["source_missing", null]),
+    A1: () => ["not_evaluable", null],
+    A2: () => { const e = lics.length ? lics[0].path : find(/(?:"license"|"licenses"|^\s*license\s*:)/im, licSources); return e ? ["present", e] : ["absent", null]; },
+    A3: () => {
+      const perm = find(/\b(?:CC0[\s-]*1\.0|CC[\s-]*BY[\s-]*4\.0|CC[\s-]*BY[\s-]*3\.0|Creative Commons Attribution|MIT License|Apache-2\.0|BSD-3-Clause)\b/i, licSources.length ? licSources : textSources);
+      const restr = find(/\b(?:CC[\s-]*BY[\s-]*NC|CC[\s-]*BY[\s-]*ND|NonCommercial|NoDerivatives|All Rights Reserved)\b/i, licSources);
+      if (perm && !restr) return ["present", perm];
+      if (restr) return ["absent", `Restrictive license in ${restr}`];
+      return lics.length ? ["absent", "No permissive SPDX license detected"] : ["source_missing", null];
+    },
+    A4: () => ["not_evaluable", null],
+    A5: () => !dataFiles.length ? ["source_missing", "No dataset files"] : (propFiles.length ? ["absent", `${propFiles.length} proprietary file(s): ${propFiles.slice(0,3).join(", ")}`] : ["present", `All ${dataFiles.length} files use open formats`]),
+    R1: () => docs.length ? ["present", docs.map(d => d.path).slice(0,3).join(", ")] : ["absent", null],
+    R2: () => codes.length ? ["present", `${codes.length} script(s), e.g. ${codes[0].path}`] : ["absent", null],
+    R3: () => manifests.length ? ["present", manifests[0].path] : ["absent", null],
+    R4: () => !entries.length ? ["source_missing", null] : (opaque.length && !manifests.length ? ["absent", `Unindexed archive(s): ${opaque.slice(0,3).join(", ")}`] : ["present", "Files are directly inspectable"]),
+    R5: () => !dataFiles.length ? ["source_missing", null] : (genericFiles.length ? ["absent", `Generic filename(s): ${genericFiles.slice(0,4).join(", ")}`] : ["present", `All ${dataFiles.length} filenames are descriptive`]),
+    E1: () => { const e = (/(?:publication|paper|preprint|biorxiv|medrxiv|preferred-citation)/i.test(combined) && dois.length) ? `DOI ${dois[0]}` : null; return e ? ["present", e] : ["source_missing", null]; },
+    E2: () => { const e = find(/https?:\/\/(?:github\.com|gitlab\.com|zenodo\.org|osf\.io|huggingface\.co)\/[^\s)"'>]+/i); return e ? ["present", e] : ["source_missing", null]; },
+    E3: () => { const e = find(/\b(?:R01|R21|U01|NSF[\s-]*(?:Award|Grant)?[\s#:-]*\d{6,8}|funding\s*:|grant\s+number)/i); return e ? ["present", e] : ["source_missing", null]; },
+    E4: () => { const e = versions.length ? versions[0].path : find(/(?:"version"|^\s*version\s*:)/im, licSources); return e ? ["present", e] : ["absent", null]; },
+    E5: () => { const e = find(/\b(?:BIDS|RO-Crate|Frictionless|datapackage\.json|NWB|OME-TIFF|MIAME|DataCite|FAIR)\b/i); return e ? ["present", e] : ["source_missing", null]; },
+  };
+
+  const buckets = { S: 0, H: 0, A: 0, R: 0, E: 0 };
+  const signals = SPECS.map(([id, bucket, name, localEval, rem]) => {
+    const [state, ev] = checks[id]();
+    const pts = state === "present" ? 4 : 0;
+    buckets[bucket] += pts;
+    return { signal_id: id, bucket, name, state, points: pts, evidence: ev, remediation: state === "present" ? null : rem };
+  });
+  const score = Object.values(buckets).reduce((a, b) => a + b, 0);
+  const totalBytes = entries.reduce((a, e) => a + (e.size || 0), 0);
+  return {
+    tool: "share-check-browser",
+    rubric_version: "2.0.0-predeposit-local",
+    generated_at: new Date().toISOString(),
+    summary: { share_score: score, max_score: 100, local_evaluable_ceiling: 92, bucket_scores: buckets, file_count: entries.length, total_bytes: totalBytes },
+    signals,
+  };
+}
+
+function renderReport(report) {
+  lastReport = report;
+  document.getElementById("results").style.display = "block";
+  document.getElementById("dlJsonBtn").disabled = false;
+  document.getElementById("dlMdBtn").disabled = false;
+  document.getElementById("scoreNum").textContent = report.summary.share_score;
+  document.getElementById("scoreSub").textContent = `/ 100 (local ceiling: ${report.summary.local_evaluable_ceiling})`;
+  document.getElementById("fileMeta").textContent = `${report.summary.file_count} files · ${report.summary.total_bytes.toLocaleString()} bytes`;
+
+  const bNames = { S: "S · Stewardship", H: "H · Harmonization", A: "A · Access", R: "R · Reusability", E: "E · Engagement" };
+  document.getElementById("bucketBars").innerHTML = Object.entries(report.summary.bucket_scores).map(([k, v]) => `
+    <div class="bucket-row">
+      <strong>${bNames[k]}</strong>
+      <div class="bar"><span style="width:${(v/20)*100}%"></span></div>
+      <span style="font-family:ui-monospace,monospace;text-align:right;">${v}/20</span>
+    </div>
+  `).join("");
+
+  const fixes = report.signals.filter(s => (s.state === "absent" || s.state === "source_missing") && s.remediation);
+  const fixesCard = document.getElementById("fixesCard");
+  if (fixes.length) {
+    fixesCard.style.display = "block";
+    document.getElementById("fixesList").innerHTML = fixes.slice(0, 8).map(f =>
+      `<li><strong>+4 pts (${f.signal_id} ${f.name}):</strong> ${f.remediation}</li>`
+    ).join("");
+  } else {
+    fixesCard.style.display = "none";
+  }
+
+  document.getElementById("signalRows").innerHTML = report.signals.map(s => `
+    <tr>
+      <td><code>${s.signal_id}</code></td>
+      <td>${s.name}</td>
+      <td><span class="tag ${s.state}">${s.state}</span></td>
+      <td style="font-family:ui-monospace,monospace;">${s.points}</td>
+      <td>${s.evidence || s.remediation || ""}</td>
+    </tr>
+  `).join("");
+}
+
+async function handleFileList(fileList) {
+  const entries = [];
+  for (const file of fileList) {
+    const path = file.webkitRelativePath || file.name;
+    const base = baseOf(path).toLowerCase();
+    const shouldRead = DOC_NAMES.has(base) || LIC_NAMES.has(base) || MANIFEST_NAMES.has(base) || base === "citation.cff" || base === "changelog.md" || base === "version";
+    let text = "";
+    if (shouldRead && file.size < 300000) {
+      text = await file.text();
+    }
+    entries.push({ path, size: file.size, text });
+  }
+  renderReport(evaluateVirtualFiles(entries));
+}
+
+document.getElementById("pickBtn").onclick = () => document.getElementById("folderInput").click();
+document.getElementById("folderInput").onchange = (e) => handleFileList(e.target.files);
+const dz = document.getElementById("dropzone");
+dz.ondragover = (e) => e.preventDefault();
+dz.ondrop = (e) => { e.preventDefault(); if (e.dataTransfer.files.length) handleFileList(e.dataTransfer.files); };
+
+document.getElementById("demoStrongBtn").onclick = () => {
+  const readme = `# Synthetic Environmental Sensor Calibration Study\n\nThis demonstration dataset illustrates a deposit-ready research package structured using Frictionless DataPackage conventions and FAIR metadata practices. It contains hourly temperature and humidity calibration measurements across three laboratory sensors collected over a two-week window, alongside the exact Python script used to compute drift statistics and verification summaries. Every table uses plain UTF-8 CSV with explicit column headers and SI units so any researcher can inspect, validate, and re-analyze the files without commercial software. Each file is checksummed in datapackage.json and named in descriptive snake_case.\n\n- Geographic coverage: Boston, MA (latitude 42.3601, longitude -71.0589)\n- Temporal coverage: 2026-01-01 to 2026-01-14\n- Keywords: calibration, sensors, open science\n- Funding: Grant Number NSF-0000000\n- Ethics statement: No human or animal subjects; IRB/IACUC not applicable.\n- Organization ROR: https://ror.org/000000001\n- Code repository: https://github.com/ConductScience-Foundation/share-check\n- Companion preprint DOI: 10.1101/2026.01.01.000001\n\n## Methods\nThree sensors recorded hourly readings against a NIST-traceable reference probe and exported directly to CSV.\n\n## Author Contributions (CRediT)\nConceptualization & Data Curation: Alice Researcher (0000-0002-1825-0097).`;
+  renderReport(evaluateVirtualFiles([
+    { path: "README.md", size: readme.length, text: readme },
+    { path: "LICENSE", size: 84, text: "Creative Commons Attribution 4.0 International (CC-BY-4.0)" },
+    { path: "datapackage.json", size: 220, text: '{"profile":"data-package","version":"1.0.0","keywords":["calibration"],"licenses":[{"name":"CC-BY-4.0"}]}' },
+    { path: "sensor_calibration_readings.csv", size: 4280, text: "" },
+    { path: "scripts/compute_drift.py", size: 610, text: "" },
+  ]));
+};
+
+document.getElementById("demoWeakBtn").onclick = () => {
+  renderReport(evaluateVirtualFiles([
+    { path: "final_v2_new.xlsx", size: 48200, text: "" },
+    { path: "data1.zip", size: 1204000, text: "" },
+  ]));
+};
+
+document.getElementById("themeBtn").onclick = () => {
+  const dark = document.documentElement.getAttribute("data-theme") === "dark";
+  document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
+  document.getElementById("themeBtn").textContent = dark ? "Dark mode" : "Light mode";
+};
+
+function downloadText(name, content, mime) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([content], { type: mime }));
+  a.download = name; a.click();
+}
+document.getElementById("dlJsonBtn").onclick = () => lastReport && downloadText("share_receipt.json", JSON.stringify(lastReport, null, 2), "application/json");
+document.getElementById("dlMdBtn").onclick = () => {
+  if (!lastReport) return;
+  const rows = lastReport.signals.map(s => `| \`${s.signal_id}\` | ${s.name} | \`${s.state}\` | ${s.points} | ${(s.evidence || s.remediation || "").replace(/\|/g, "\\|")} |`).join("\n");
+  const md = `# SHARE Pre-Deposit Report\n\n- Score: **${lastReport.summary.share_score}/100** (local ceiling: 92/100)\n\n| Signal | Name | State | Points | Evidence / Remediation |\n| --- | --- | --- | ---: | --- |\n${rows}\n`;
+  downloadText("SHARE_REPORT.md", md, "text/markdown");
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "profile": "data-package",
+  "name": "synthetic-sensor-calibration",
+  "version": "1.0.0",
+  "keywords": ["calibration", "sensors", "open-science"],
+  "licenses": [{"name": "CC-BY-4.0"}],
+  "resources": [
+    {"name": "sensor-calibration-readings", "path": "sensor_calibration_readings.csv", "format": "csv"}
+  ]
+}

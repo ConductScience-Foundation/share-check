@@ -1,0 +1,45 @@
+name: "SHARE Pre-Deposit Dataset Check"
+description: "Audit a scientific dataset directory against SHARE 2.0 deposit-time signals (0-100) and emit a Markdown receipt."
+author: "ConductScience Foundation"
+branding:
+  icon: "check-circle"
+  color: "blue"
+
+inputs:
+  path:
+    description: "Directory to audit"
+    required: false
+    default: "."
+  min-score:
+    description: "Optional minimum SHARE score required for CI to pass"
+    required: false
+    default: "0"
+  markdown-out:
+    description: "Optional path to write Markdown report"
+    required: false
+    default: "SHARE_REPORT.md"
+  json-out:
+    description: "Optional path to write JSON receipt"
+    required: false
+    default: "share_receipt.json"
+
+outputs:
+  score:
+    description: "Computed local SHARE pre-deposit score (0-100)"
+    value: ${{ steps.audit.outputs.score }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run share-check
+      id: audit
+      shell: bash
+      run: |
+        python3 -m pip install --quiet "${{ github.action_path }}"
+        share-check "${{ inputs.path }}" \
+          --json "${{ inputs.json-out }}" \
+          --markdown "${{ inputs.markdown-out }}" \
+          --min-score "${{ inputs.min-score }}"
+        SCORE=$(python3 -c "import json; print(json.load(open('${{ inputs.json-out }}'))['summary']['share_score'])")
+        echo "score=${SCORE}" >> "$GITHUB_OUTPUT"
+        cat "${{ inputs.markdown-out }}" >> "$GITHUB_STEP_SUMMARY"

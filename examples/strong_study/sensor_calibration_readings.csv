@@ -1,0 +1,4 @@
+timestamp_utc,sensor_id,temp_c,ref_temp_c,rh_pct
+2026-01-01T00:00:00Z,bench_a,21.42,21.40,44.1
+2026-01-01T01:00:00Z,bench_a,21.45,21.41,44.3
+2026-01-01T00:00:00Z,bench_b,21.38,21.40,43.9
