@@ -1,14 +1,14 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
-    <img alt="share-check — Pre-Deposit Scientific Dataset Linter and SHARE 2.0 Readiness Auditor" src="assets/banner-light.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ConductScience-Foundation/share-check/main/assets/banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ConductScience-Foundation/share-check/main/assets/banner-light.svg">
+    <img alt="share-check — Pre-Deposit Scientific Dataset Linter and SHARE 2.0 Readiness Auditor" src="https://raw.githubusercontent.com/ConductScience-Foundation/share-check/main/assets/banner-light.svg" width="100%">
   </picture>
 </p>
 
 <p align="center">
   <a href="https://github.com/ConductScience-Foundation/share-check/actions/workflows/ci.yml"><img alt="CI Status" src="https://github.com/ConductScience-Foundation/share-check/actions/workflows/ci.yml/badge.svg"></a>
-  <img alt="Version 0.1.0" src="https://img.shields.io/badge/version-0.1.0-1E42A8?labelColor=0F172A">
+  <a href="https://pypi.org/project/share-check/"><img alt="PyPI" src="https://img.shields.io/pypi/v/share-check?color=1E42A8&labelColor=0F172A"></a>
   <img alt="Runtime Dependencies: 0" src="https://img.shields.io/badge/runtime%20deps-0%20(stdlib)-059669?labelColor=0F172A">
   <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-1E42A8?labelColor=0F172A">
   <img alt="License MIT" src="https://img.shields.io/badge/license-MIT-0F172A?labelColor=0F172A">
@@ -32,7 +32,7 @@ Built by **[Shuhan He](https://github.com/ShuhanCS)** (`https://github.com/Shuha
 <p align="center">
   <sub>ATTRIBUTED TO &amp; SUPPORTED BY</sub>
   <br/><br/>
-  <a href="https://conductscience.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cs-badge-dark.svg"><img alt="ConductScience" src="assets/cs-badge-light.svg" height="38" align="middle"></picture></a>&nbsp;&nbsp;&nbsp;<a href="https://github.com/ShuhanCS"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/shuhancs-badge-dark.svg"><img alt="Shuhan He (@ShuhanCS)" src="assets/shuhancs-badge-light.svg" height="38" align="middle"></picture></a>
+  <a href="https://conductscience.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ConductScience-Foundation/share-check/main/assets/cs-badge-dark.svg"><img alt="ConductScience" src="https://raw.githubusercontent.com/ConductScience-Foundation/share-check/main/assets/cs-badge-light.svg" height="38" align="middle"></picture></a>&nbsp;&nbsp;&nbsp;<a href="https://github.com/ShuhanCS"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ConductScience-Foundation/share-check/main/assets/shuhancs-badge-dark.svg"><img alt="Shuhan He (@ShuhanCS)" src="https://raw.githubusercontent.com/ConductScience-Foundation/share-check/main/assets/shuhancs-badge-light.svg" height="38" align="middle"></picture></a>
 </p>
 
 ---
@@ -41,9 +41,9 @@ Built by **[Shuhan He](https://github.com/ShuhanCS)** (`https://github.com/Shuha
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/workflow-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/workflow-light.svg">
-    <img alt="share-check Pre-Deposit Dataset Linting Workflow" src="assets/workflow-light.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ConductScience-Foundation/share-check/main/assets/workflow-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ConductScience-Foundation/share-check/main/assets/workflow-light.svg">
+    <img alt="share-check Pre-Deposit Dataset Linting Workflow" src="https://raw.githubusercontent.com/ConductScience-Foundation/share-check/main/assets/workflow-light.svg" width="100%">
   </picture>
 </p>
 
@@ -57,9 +57,9 @@ Select any local dataset folder in your browser (or click **Load Deposit-Ready D
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/ui-webapp-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="assets/ui-webapp-light.png">
-    <img alt="share-check Zero-Upload Browser Linter (Light and Dark Mode)" src="assets/ui-webapp-light.png" width="96%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ConductScience-Foundation/share-check/main/assets/ui-webapp-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ConductScience-Foundation/share-check/main/assets/ui-webapp-light.png">
+    <img alt="share-check Zero-Upload Browser Linter (Light and Dark Mode)" src="https://raw.githubusercontent.com/ConductScience-Foundation/share-check/main/assets/ui-webapp-light.png" width="96%">
   </picture>
 </p>
 
@@ -69,7 +69,7 @@ Select any local dataset folder in your browser (or click **Load Deposit-Ready D
 
 | Raw Lab Folder (`4 / 100`) — Flagged Issues & `+4 pt` Fixes | Deposit-Ready Package (`92 / 100` Local Ceiling) |
 | --- | --- |
-| ![Raw Lab Folder 4/100](assets/ui-before-light.png) | ![Deposit-Ready Package 92/100](assets/ui-webapp-light.png) |
+| ![Raw Lab Folder 4/100](https://raw.githubusercontent.com/ConductScience-Foundation/share-check/main/assets/ui-before-light.png) | ![Deposit-Ready Package 92/100](https://raw.githubusercontent.com/ConductScience-Foundation/share-check/main/assets/ui-webapp-light.png) |
 
 ---
 
@@ -91,9 +91,15 @@ Researchers usually discover missing licenses, proprietary spreadsheets (`.xlsx`
 ### Install CLI (Zero External Dependencies)
 
 ```bash
+pip install share-check
+```
+
+Or install from source for development:
+
+```bash
 git clone https://github.com/ConductScience-Foundation/share-check.git
 cd share-check
-python -m pip install -e .
+python -m pip install -e ".[dev]"
 ```
 
 ### Audit Any Local Dataset Folder
